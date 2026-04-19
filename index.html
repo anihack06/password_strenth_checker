@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-locked">
+  <div id="captchaGate" class="captcha-gate" role="dialog" aria-modal="true" aria-labelledby="captchaTitle">
+    <div class="captcha-card">
+      <p class="eyebrow">Security Check</p>
+      <h2 id="captchaTitle">Enter Website</h2>
+      <p class="hero-text captcha-text">
+        Solve this quick CAPTCHA first, then the original password web will open.
+      </p>
+      <div class="captcha-challenge">
+        <strong id="captchaQuestion" class="captcha-question">6 + 4 = ?</strong>
+        <button id="refreshCaptchaBtn" class="ghost-btn" type="button">New CAPTCHA</button>
+      </div>
+      <label class="field">
+        <span>Your answer</span>
+        <div class="input-row">
+          <input id="captchaInput" type="text" inputmode="numeric" placeholder="Enter answer">
+          <button id="captchaSubmitBtn" type="button">Enter Website</button>
+        </div>
+      </label>
+      <p id="captchaMessage" class="captcha-message">Only after the correct answer will the website open.</p>
+    </div>
+  </div>
+
+  <div id="siteContent" class="site-content" aria-hidden="true">
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A calmer way to make safer passwords</p>
+          <h1>Your friendly password companion</h1>
+          <p class="hero-text">
+            Check how strong a password feels, understand what makes it risky, and generate options that are easier to remember and harder to guess.
+          </p>
+          <div class="hero-badges">
+            <span>Private in your browser</span>
+            <span>Warm, plain-language guidance</span>
+            <span>Helpful generators</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="status-card">
+            <h2>Made to feel safe</h2>
+            <p>Your passwords stay in this browser session. Reports only show short hash previews, not the real password.</p>
+            <ul>
+              <li>Easy strength checks</li>
+              <li>Breached password matching</li>
+              <li>Human-readable pattern warnings</li>
+              <li>AI-style coaching without the pressure</li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card card-analyse">
+          <div class="section-head">
+            <p class="section-kicker">1. Check in</p>
+            <h2>See how your password feels</h2>
+          </div>
+          <label class="field">
+            <span>Type a password</span>
+            <div class="input-row">
+              <input id="passwordInput" type="password" placeholder="Try a password here">
+              <button id="togglePasswordBtn" class="ghost-btn" type="button">Show</button>
+            </div>
+          </label>
+          <p class="helper-text">Nothing is saved here. This is just a quick, private check.</p>
+          <div class="action-row">
+            <button id="analyseBtn" type="button">Check Password</button>
+            <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+          </div>
+
+          <div id="singleEmpty" class="empty-state">
+            Add a password and you will get a simple explanation, a few improvement tips, and a gentle AI coach summary.
+          </div>
+
+          <div id="singleResults" class="results hidden">
+            <div class="summary-strip">
+              <div>
+                <p class="label">Overall Feel</p>
+                <h3 id="strengthLabel">-</h3>
+              </div>
+              <div>
+                <p class="label">Complexity</p>
+                <h3 id="entropyLabel">-</h3>
+              </div>
+              <div>
+                <p class="label">Guessing Time</p>
+                <h3 id="crackLabel">-</h3>
+              </div>
+            </div>
+
+            <div class="meter">
+              <div id="meterFill" class="meter-fill"></div>
+            </div>
+
+            <div class="mini-stats">
+              <div class="mini-card">
+                <span>SHA-256 Preview</span>
+                <strong id="hashPreview">-</strong>
+              </div>
+              <div class="mini-card">
+                <span>Safety Check</span>
+                <strong id="breachStatus">-</strong>
+              </div>
+              <div class="mini-card">
+                <span>Wordlist Status</span>
+                <strong id="wordlistStatus">Loading...</strong>
+              </div>
+            </div>
+
+            <div class="columns">
+              <div>
+                <h4>Healthy Signs</h4>
+                <ul id="checklist" class="list"></ul>
+              </div>
+              <div>
+                <h4>Things To Watch</h4>
+                <ul id="patterns" class="list"></ul>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div>
+                <h4>Simple Improvements</h4>
+                <ul id="suggestions" class="list"></ul>
+              </div>
+              <div class="ai-box">
+                <h4>AI Security Coach</h4>
+                <p id="aiSummary" class="ai-summary"></p>
+                <div class="columns">
+                  <div>
+                    <h5>What I Notice</h5>
+                    <ul id="aiWhy" class="list"></ul>
+                  </div>
+                  <div>
+                    <h5>Best Next Steps</h5>
+                    <ul id="aiPriorities" class="list"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <p class="section-kicker">2. Create</p>
+            <h2>Generate a personal password</h2>
+          </div>
+
+          <div class="custom-generator">
+            <div class="section-head">
+              <p class="section-kicker">Personal</p>
+              <h2>Start from a name or favorite word</h2>
+            </div>
+            <label class="field">
+              <span>Name, nickname, or word</span>
+              <input id="baseWordInput" type="text" placeholder="Example: Hardik or MyBrand">
+            </label>
+            <label class="field">
+              <span>Number, date, or lucky year</span>
+              <input id="baseNumberInput" type="text" placeholder="Example: 27 or 2026">
+            </label>
+            <div class="action-row">
+              <button id="customGenerateBtn" type="button">Make 5 Personal Passwords</button>
+            </div>
+            <p class="muted">
+              This keeps your starting idea, then strengthens it with mixed case, symbols, and extra letters so it feels personal but less predictable.
+            </p>
+            <div id="customPasswordList" class="passphrase-list"></div>
+          </div>
+        </section>
+
+        <section class="card card-batch">
+          <div class="section-head">
+            <p class="section-kicker">3. Review</p>
+            <h2>Look at several passwords together</h2>
+          </div>
+          <label class="field">
+            <span>Paste one password on each line</span>
+            <textarea id="batchInput" rows="8" placeholder="PasswordOne&#10;Summer2024!&#10;correct-horse-battery-staple"></textarea>
+          </label>
+          <input id="batchFileInput" type="file" accept=".txt,.csv,.log,text/plain" hidden>
+          <div class="action-row">
+            <button id="batchBtn" type="button">Review Passwords</button>
+            <button id="batchFileBtn" class="ghost-btn" type="button">Upload File</button>
+            <button id="sampleBtn" class="ghost-btn" type="button">Use Example</button>
+          </div>
+          <p id="batchFileStatus" class="helper-text hidden"></p>
+          <div id="batchLoading" class="review-loading hidden" aria-live="polite">
+            <div class="review-loading-head">
+              <span id="batchLoadingText">Preparing review...</span>
+              <strong id="batchLoadingPercent">0%</strong>
+            </div>
+            <div class="review-loading-bar">
+              <div id="batchLoadingFill" class="review-loading-fill"></div>
+            </div>
+            <p id="batchLoadingTime" class="review-loading-time">Elapsed: 0.0s</p>
+          </div>
+          <div id="batchEmpty" class="empty-state">
+            This view helps you spot weak trends, reused patterns, and the strongest options in one place.
+          </div>
+          <div id="batchResults" class="hidden">
+            <div class="summary-strip">
+              <div>
+                <p class="label">Total</p>
+                <h3 id="batchTotal">0</h3>
+              </div>
+              <div>
+                <p class="label">Needs Attention</p>
+                <h3 id="batchWeak">0</h3>
+              </div>
+              <div>
+                <p class="label">Strong Ones</p>
+                <h3 id="batchStrong">0</h3>
+              </div>
+            </div>
+            <div class="ai-box">
+              <h4>AI Batch Insight</h4>
+              <p id="batchSummary" class="ai-summary"></p>
+              <p id="batchPatterns" class="muted"></p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Preview</th>
+                    <th>Strength</th>
+                    <th>Complexity</th>
+                    <th>Guessing Time</th>
+                  </tr>
+                </thead>
+                <tbody id="batchTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <p class="section-kicker">4. Keep</p>
+            <h2>Take your session with you</h2>
+          </div>
+          <p class="muted">
+            Save the current session as JSON, or open a clean printable report that you can turn into a PDF from the browser.
+          </p>
+          <div class="action-row">
+            <button id="exportJsonBtn" type="button">Save JSON</button>
+            <button id="printReportBtn" class="ghost-btn" type="button">Open Print View</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">By Aniket Harde</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
